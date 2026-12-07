@@ -7,6 +7,7 @@
 const SITE_NAME   = 'PlotStav';
 const SITE_URL    = 'https://plotstav.sk';   // bez lomky na konci (používa sa pre canonical, OG a sitemap)
 const SITE_LOCALE = 'sk_SK';
+const SHARE_HOSTS = ['plotstav.sk', 'plotstav.clicki.sk']; // domény, z ktorých sa berie OG obrázok
 
 // Kontakty
 const PHONE_1      = '+421 944 090 354';

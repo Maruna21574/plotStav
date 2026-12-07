@@ -102,7 +102,10 @@ function page_start(array $m): void
     $desc = $m['description'] ?? '';
     $path = $m['path'] ?? current_path();
     $canonical = SITE_URL . $path;
-    $image = SITE_URL . ($m['image'] ?? '/assets/img/og.jpg');
+    // náhľad pri zdieľaní musí ukazovať na doménu, kde web práve beží (aj na testovacej subdoméne)
+    $host = $_SERVER['HTTP_HOST'] ?? '';
+    $origin = in_array($host, SHARE_HOSTS, true) ? 'https://' . $host : SITE_URL;
+    $image = $origin . ($m['image'] ?? '/assets/img/og.jpg');
     $bodyClass = trim(($m['hero'] ?? false ? 'has-hero ' : '') . ($m['body'] ?? ''));
     $robots = ($m['noindex'] ?? false) ? 'noindex,follow' : 'index,follow,max-image-preview:large';
 
@@ -130,7 +133,7 @@ function page_start(array $m): void
 <meta property="og:site_name" content="<?= SITE_NAME ?>">
 <meta property="og:title" content="<?= e($title) ?>">
 <meta property="og:description" content="<?= e($desc) ?>">
-<meta property="og:url" content="<?= e($canonical) ?>">
+<meta property="og:url" content="<?= e($origin . $path) ?>">
 <meta property="og:image" content="<?= e($image) ?>">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
