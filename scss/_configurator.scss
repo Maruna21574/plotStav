@@ -1,0 +1,78 @@
+@use 'variables' as *;
+
+// ---------- 3D konfigurátor (svetlý panel) ----------
+.page-head--cfg { padding-block: 1.4rem .4rem; .page-title { font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.4rem); margin-bottom: .4rem; } .crumbs { margin-bottom: .6rem; } }
+.cfg { padding-bottom: clamp(2rem, 4vw, 3.5rem); background: #fff; }
+
+.cfg-tabs { display: flex; gap: .4rem; margin: 1rem 0; border-bottom: 2px solid $line; overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+.cfg-tab { display: inline-flex; align-items: center; gap: .55rem; padding: .8rem 1.2rem; font-weight: 500; font-size: .95rem; color: $muted; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: color .15s, border-color .15s;
+  .i { color: $green; } &:hover { color: $ink; }
+  &.is-active { color: $ink; font-weight: 600; border-bottom-color: $green; } }
+
+.cfg-layout { display: grid; gap: 1.2rem; @include up($bp-lg) { grid-template-columns: minmax(0, 1fr) 410px; align-items: start; } }
+.cfg-stage { position: relative; border-radius: $r-lg; overflow: hidden; border: 1px solid $line; background: #cfe3ee; height: min(60vh, 560px); min-height: 380px;
+  @include up($bp-lg) { height: calc(100vh - #{$header-h} - 60px); min-height: 540px; max-height: 760px; position: sticky; top: calc(#{$header-h} + 14px); }
+  .cfg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; &:active { cursor: grabbing; } } }
+.cfg-loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .8rem; background: $soft; color: $muted; z-index: 3; }
+.spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid $green-soft; border-top-color: $green; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.cfg-fallback { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .8rem; padding: 2rem; text-align: center; background: $soft; color: $muted; .i { width: 44px; height: 44px; color: $green; } }
+
+.cfg-toolbar { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: .4rem; z-index: 2; pointer-events: none; }
+.tool { pointer-events: auto; display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .75rem; border-radius: $r-sm; font-size: .8rem; font-weight: 500; color: $ink; background: #fff; border: 1px solid $line; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); transition: all .15s;
+  .i { width: 1em; height: 1em; color: $green-dark; } &:hover { border-color: $green; }
+  &.is-on { background: $green; color: #fff; border-color: $green; .i { color: #fff; } }
+  @include down($bp-sm) { padding: .5rem; span { display: none; } } }
+.cfg-hint { position: absolute; left: 12px; bottom: 10px; z-index: 2; display: flex; gap: .4rem; flex-wrap: wrap; pointer-events: none; span { font-size: .72rem; padding: .25rem .6rem; border-radius: 4px; background: rgba(255, 255, 255, .85); color: $muted; } }
+
+.cfg-panel { display: grid; gap: 1.1rem; padding: 1.3rem; border-radius: $r-lg; background: #fff; border: 1px solid $line; box-shadow: 0 10px 30px rgba(23, 64, 46, .07); }
+.cfg-controls { display: grid; gap: 1.2rem; }
+.cfg-field { display: grid; gap: .5rem; }
+.cfg-label { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; font-size: .88rem; font-weight: 600; output { color: $green-dark; font-weight: 600; font-size: 1.02rem; } }
+.cfg-help { font-size: .76rem; color: $muted; line-height: 1.45; }
+
+.cfg-field--range input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer;
+  &::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: linear-gradient(90deg, $green var(--p, 50%), #dfe5e2 var(--p, 50%)); }
+  &::-moz-range-track { height: 6px; border-radius: 99px; background: #dfe5e2; }
+  &::-moz-range-progress { height: 6px; border-radius: 99px; background: $green; }
+  &::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #fff; border: 3px solid $green; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+  &::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid $green; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); } }
+
+.seg { display: flex; flex-wrap: wrap; gap: .4rem; }
+.seg-btn { flex: 1 1 auto; min-width: 4.4rem; padding: .6rem .8rem; border-radius: $r-sm; font-size: .86rem; font-weight: 500; text-align: center; color: $ink; background: #fff; border: 1.5px solid #d3dad6; transition: all .15s; display: grid; gap: .05rem; justify-items: center;
+  small { font-size: .64rem; font-weight: 500; color: $muted; }
+  &:hover { border-color: $green; }
+  &.is-on { background: $green-soft; border-color: $green; color: $forest; font-weight: 600; small { color: $green-dark; } } }
+.sw { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: .45rem; }
+.sw-btn { display: grid; justify-items: center; gap: .4rem; padding: .65rem .3rem; border-radius: $r-sm; background: #fff; border: 1.5px solid #d3dad6; transition: all .15s; font-size: .8rem; font-weight: 500;
+  i { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2); }
+  span { display: grid; justify-items: center; } small { font-size: .6rem; font-weight: 500; color: $muted; }
+  &:hover { border-color: $green; }
+  &.is-on { background: $green-soft; border-color: $green; font-weight: 600; } }
+.tgl { display: flex; align-items: center; gap: .8rem; padding: .7rem .9rem; border-radius: $r-sm; background: #fff; border: 1.5px solid #d3dad6; cursor: pointer; transition: border-color .15s;
+  &:hover { border-color: $green; }
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  .tgl-ui { flex: none; width: 42px; height: 24px; border-radius: 99px; background: #c9d1cd; position: relative; transition: background .2s;
+    &::after { content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); } }
+  input:checked + .tgl-ui { background: $green; &::after { transform: translateX(18px); } }
+  input:focus-visible + .tgl-ui { outline: 2px solid $green; outline-offset: 3px; }
+  .tgl-t { display: grid; font-size: .9rem; line-height: 1.35; strong { font-weight: 600; } small { color: $muted; font-size: .76rem; } } }
+
+.cfg-summary { padding: 1.1rem 1.2rem; border-radius: $r-md; background: $soft; }
+.cfg-sum-title { font-size: 1rem; font-weight: 600; margin-bottom: .6rem; color: $forest; }
+.cfg-sum-sub { font-size: .75rem; font-weight: 600; color: $muted; margin: 1rem 0 .2rem; text-transform: uppercase; letter-spacing: .04em; }
+.cfg-dl { display: grid; div { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid $line; font-size: .88rem; &:last-child { border-bottom: 0; } } dt { color: $muted; } dd { font-weight: 500; text-align: right; } }
+.cfg-fine { font-size: .75rem; color: $muted; text-align: center; line-height: 1.5; }
+
+.recap { padding: 1.2rem 1.3rem; border-radius: $r-md; background: $green-soft; border-left: 4px solid $green;
+  strong { font-weight: 600; display: block; margin-bottom: .5rem; color: $forest; }
+  ul { display: grid; margin-bottom: .9rem; } li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px solid rgba($green, .25); font-size: .9rem; font-weight: 500; span { color: $muted; font-weight: 400; } } }
+
+@include down($bp-lg) {
+  .cfg-stage { position: sticky; top: $header-h; z-index: 20; height: 44svh; min-height: 280px; box-shadow: 0 10px 24px -6px rgba(0, 0, 0, .25); }
+  .cfg-hint { display: none; }
+}
+@include down($bp-sm) {
+  .sw { grid-template-columns: repeat(4, 1fr); gap: .3rem; }
+  .sw-btn { padding: .55rem .15rem; font-size: .72rem; i { width: 26px; height: 26px; } }
+}

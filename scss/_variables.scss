@@ -1,0 +1,30 @@
+// ============================================================
+// Dizajnové tokeny PlotStav (svetlý, plochý štýl, zelená z loga)
+// ============================================================
+$green: #24845a;
+$green-dark: #24845a;
+$green-btn: #24845a; // tlačidlá s bielym textom (kontrast 4,6:1); pôvodná mäta: $green
+$green-soft: #e8f5ef;
+$forest: #17402e;
+$forest-2: #17402e;
+$ink: #212121;
+$muted: #666b68;
+$line: #e3e8e5;
+$soft: #f4f6f5;
+$danger: #c0392b;
+
+$font: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+$container: 1240px;
+$container-narrow: 860px;
+$header-h: 64px;
+$r-sm: 8px;
+$r-md: 14px;
+$r-lg: 18px;
+
+$bp-sm: 640px;
+$bp-md: 900px;
+$bp-lg: 1081px;
+
+@mixin up($bp) { @media (min-width: $bp) { @content; } }
+@mixin down($bp) { @media (max-width: $bp - 1px) { @content; } }

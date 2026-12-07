@@ -1,0 +1,29 @@
+@use 'variables' as *;
+
+// ---- Hlavička: navrchu priehľadná, po zascrollovaní plávajúca „bublina“ ----
+// Konfigurátor (body.page-cfg) si necháva obyčajnú hlavičku, má pod ňou vlastné lepivé prvky.
+// Bublina je na ::before – filter priamo na .header-inner by rozbil mobilné menu.
+body:not(.page-cfg) {
+  .site-header { background: transparent; border-bottom: 0; }
+  .header-inner { position: relative; top: 0; transition: top .25s;
+    &::before { content: ''; position: absolute; z-index: -1; inset: 4px clamp(.5rem, 2vw, .9rem); border-radius: 999px; background: rgba(255, 255, 255, .96); box-shadow: 0 12px 32px -12px rgba(10, 36, 25, .35), inset 0 0 0 1px rgba(23, 64, 46, .08); opacity: 0; transform: scale(1.03, 1.1); transition: opacity .25s, transform .25s; } }
+  .site-header.is-scrolled .header-inner { top: 4px; &::before { opacity: 1; transform: none; } }
+  .header-cta, .burger { border-radius: 999px; }
+  .nav-link.is-active::after { bottom: -4px; left: 1rem; right: 1rem; }
+  &.nav-open .site-header { background: #fff; .header-inner { top: 0; &::before { opacity: 0; } } }
+}
+
+// Stránky s tmavým vrchom: obsah ide pod hlavičku a text v nej je navrchu biely
+body:not(.page-cfg):has(main > .hero--full:first-child, main > .page-head:first-child) {
+  main { margin-top: -$header-h; }
+  .hero--full { padding-top: $header-h; }
+  main > .page-head:first-child { padding-top: calc(#{$header-h} + clamp(1.6rem, 4vw, 2.6rem)); }
+
+  &:not(.nav-open) .site-header:not(.is-scrolled) { background: linear-gradient(rgba(8, 28, 18, .55), rgba(8, 28, 18, 0));
+    .brand img { filter: brightness(0) invert(1); }
+    .nav-link { @include up($bp-lg) { color: #fff; .i { color: #7fe0b3; } &:hover { background: rgba(255, 255, 255, .14); } &.is-active::after { background: #7fe0b3; } }
+      @include up($bp-lg) { &.nav-link--accent { color: #7fe0b3; } } }
+    .header-phone { color: #fff; .i { color: #7fe0b3; } }
+    .header-cta { background: #fff; border-color: #fff; color: $forest; }
+    .burger { border-color: rgba(255, 255, 255, .5); span { background: #fff; } } }
+}

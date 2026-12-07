@@ -1,0 +1,15 @@
+// PlotStav – hlavný štýl
+// Kompilácia:  sass scss/main.scss assets/css/main.css --style=compressed --no-source-map
+@use 'base';
+@use 'components';
+@use 'configurator';
+@use 'editor';
+@use 'extras';
+@use 'services';
+@use 'polish';
+@use 'unify';
+@use 'hero-slider';
+@use 'contact';
+@use 'build';
+@use 'quiz';
+@use 'header';

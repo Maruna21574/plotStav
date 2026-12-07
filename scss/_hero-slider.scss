@@ -1,0 +1,15 @@
+@use 'variables' as *;
+
+// ---- Hero: posuvník fotiek v pozadí ----
+.hero-slides { position: absolute; inset: 0; z-index: -2; }
+.hero--full .hero-slide { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1s ease, transform 7s ease-out;
+  &.is-active { opacity: 1; transform: scale(1); z-index: 1; } }
+.hero-ctrl { position: absolute; z-index: 3; right: clamp(1rem, 3vw, 2.2rem); bottom: clamp(1rem, 3vw, 1.8rem); display: flex; align-items: center; gap: .7rem; padding: .35rem; border-radius: 99px; background: rgba(10, 36, 25, .45); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .2); }
+.hero-arrow { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .16); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .15s;
+  .i { width: 1rem; height: 1rem; } &[data-prev] .i { rotate: 180deg; }
+  &:hover { background: rgba(255, 255, 255, .32); } }
+.hero-dots { display: flex; gap: .45rem; align-items: center; }
+.hero-dot { width: 9px; height: 9px; padding: 0; border-radius: 99px; border: 0; background: rgba(255, 255, 255, .5); cursor: pointer; transition: width .3s, background .3s; position: relative;
+  &::after { content: ''; position: absolute; inset: -10px -4px; } // väčšia klikacia plocha
+  &.is-active { width: 26px; background: #fff; } }
+@media (prefers-reduced-motion: reduce) { .hero--full .hero-slide { transition: opacity .2s; transform: none !important; } }

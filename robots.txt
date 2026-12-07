@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /odoslat.php
+Disallow: /kontrola.php
+Disallow: /inc/
+Disallow: /data/
+
+Sitemap: https://plotstav.sk/sitemap.xml

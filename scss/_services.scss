@@ -1,0 +1,33 @@
+@use 'variables' as *;
+
+// ---- Recenzie: posuvník ----
+.rv-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; text-align: left; margin-bottom: 1.6rem; .muted { margin-top: .3rem; } }
+.rv-demo { display: inline-block; margin-top: .7rem; padding: .25rem .75rem; border-radius: 99px; background: #fff4d6; color: #7a5600; font-size: .78rem; font-weight: 600; border: 1px solid #f0d58a; }
+.rv-nav { display: flex; gap: .5rem; }
+.rv-btn { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid #cfd8d3; background: #fff; color: $forest; display: grid; place-items: center; cursor: pointer; transition: background .15s, border-color .15s, opacity .15s;
+  .i { width: 1.1rem; height: 1.1rem; } &:first-child .i { rotate: 180deg; }
+  &:hover:not(:disabled) { background: $green-btn; border-color: $green-btn; color: #fff; }
+  &:disabled { opacity: .35; cursor: default; } }
+.rv-track { display: flex; gap: 1.1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: .4rem .2rem 1.4rem; margin: 0 -.2rem; scrollbar-width: none; &::-webkit-scrollbar { display: none; }
+  .review { flex: 0 0 calc((100% - 2.2rem) / 3); scroll-snap-align: start; min-width: 0; grid-template-rows: auto 1fr auto;
+    @include down($bp-lg) { flex-basis: calc((100% - 1.1rem) / 2); } @include down(640px) { flex-basis: 86%; } }
+  .review figcaption { display: flex; align-items: center; gap: .8rem; padding-top: .9rem; border-top: 1px solid $line; small { color: $muted; font-size: .82rem; display: block; } } }
+.rv-avatar { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid !important; place-items: center; background: $green-btn; color: #fff !important; font-weight: 600; font-size: 1rem !important; }
+.rv-more { text-align: center; margin-top: .6rem; }
+
+// ---- Konfigurátor na podstránke služby ----
+.cfg-promo { display: grid; align-items: stretch; border-radius: $r-lg; overflow: hidden; background: $forest; color: #fff; @include up($bp-md) { grid-template-columns: 1.1fr 1fr; }
+  .h2 { color: #fff; margin: .8rem 0 .6rem; } .lead { color: #fff; opacity: .92; margin-bottom: 1.1rem; }
+  .badge { background: rgba(255,255,255,.14); color: #fff; .i { width: 1em; height: 1em; margin-right: .35rem; } }
+  .ticks { margin-bottom: 1.6rem; li { color: #fff; } .i { color: $green; flex: none; margin-top: .3em; } }
+  .btn--primary { background: #fff; color: $forest; &:hover { background: $green-soft; } } }
+.cfg-promo-copy { padding: clamp(1.6rem, 4vw, 3rem); }
+.cfg-promo-media { position: relative; display: block; min-height: 240px; overflow: hidden; img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; } &:hover img { transform: scale(1.04); } picture { display: contents; }
+  &::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba($forest, .55), transparent 45%); @include down($bp-md) { background: linear-gradient(180deg, rgba($forest, .5), transparent 40%); } } }
+.cfg-promo-chip { position: absolute; z-index: 1; right: 1.1rem; bottom: 1.1rem; display: inline-flex; align-items: center; gap: .45rem; padding: .55rem 1rem; border-radius: 99px; background: #fff; color: $forest; font-weight: 600; font-size: .88rem; box-shadow: 0 8px 20px rgba(0,0,0,.25); .i { width: 1.1em; height: 1.1em; color: $green-dark; } }
+.cfg-all { align-self: center; margin-left: auto; font-size: .88rem; color: $green-dark; text-decoration: underline; white-space: nowrap; }
+
+// opravy
+.rv-head { max-width: none; width: 100%; }
+.review .stars .i { fill: currentColor; stroke: none; }
+.cfg-promo .badge { display: inline-flex; align-items: center; gap: .4rem; width: fit-content; .i { margin: 0; flex: none; } }

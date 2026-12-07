@@ -1,0 +1,101 @@
+@use 'variables' as *;
+
+// ---- Nové prvky: fotky vo formulári, spätný hovor, WhatsApp, lokality, referencie, pred/po ----
+
+// formulár: fotky
+.opt { font-weight: 400; color: $muted; white-space: nowrap; }
+.field-label { font-size: .85rem; font-weight: 500; color: $ink; }
+.field-hint { font-size: .78rem; color: $muted; line-height: 1.45; }
+.file-pick { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; padding: .55rem .7rem; border-radius: $r-sm; background: #fff; border: 1.5px dashed #b6c0ba; transition: border-color .15s;
+  &:hover { border-color: $green; }
+  &:focus-within { border-color: $green; box-shadow: 0 0 0 3px rgba($green, .18); } }
+.file-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.field .file-btn { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem 1rem; border-radius: 6px; background: $green-soft; color: $forest; font-size: .88rem; font-weight: 600; pointer-events: none; .i { width: 1em; height: 1em; color: $green-dark; } }
+.file-status { font-size: .85rem; color: $muted; }
+.photo-prev { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0;
+  &:empty { display: none; }
+  li { position: relative; width: 76px; height: 76px; border-radius: 8px; overflow: hidden; border: 1px solid $line; background: $soft; }
+  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  button { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .65); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; } }
+
+// spätný hovor
+.callback { padding: 1.2rem 1.3rem; border-radius: $r-md; background: $green-soft; border: 1px solid rgba($green, .3);
+  .h4 { margin-bottom: .2rem; color: $forest; } .muted { font-size: .88rem; margin-bottom: .9rem; } }
+.callback-row { display: grid; gap: .8rem; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr));
+  .field { min-width: 0; }
+  .btn { grid-column: 1 / -1; width: 100%; justify-content: center; }
+  @include down(380px) { grid-template-columns: minmax(0, 1fr); } }
+.check--small { font-size: .78rem; margin: .8rem 0 0; }
+.form--callback .form-status { margin-top: .6rem; }
+
+// WhatsApp
+.contact-card--wa { border-color: #bfe3cf; > .i { background: #25d366; color: #fff; } &:hover { border-color: #25d366; } }
+.cfg-pop { position: fixed; z-index: 86; right: 14px; bottom: 14px; width: min(320px, calc(100vw - 28px)); box-sizing: border-box; display: flex; gap: .9rem; align-items: flex-start; padding: 1.1rem 2.2rem 1.1rem 1.1rem; border-radius: $r-lg; background: #fff; border: 1px solid $line; box-shadow: 0 18px 44px -12px rgba(10, 36, 25, .35); animation: cfg-pop-in .35s ease both;
+  &[hidden], &.is-away { display: none; }
+  strong { display: block; font-size: .95rem; line-height: 1.35; color: $ink; }
+  p { margin: .25rem 0 .7rem; font-size: .83rem; line-height: 1.45; color: $muted; }
+  @include down($bp-lg) { bottom: 82px; } }
+.cfg-pop-ico { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 12px; background: $forest; color: #fff; .i { width: 1.4rem; height: 1.4rem; } }
+.cfg-pop-close { position: absolute; top: .4rem; right: .4rem; width: 2rem; height: 2rem; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: $muted; cursor: pointer; &:hover { background: $soft; color: $ink; } .i { width: 1rem; height: 1rem; } }
+@keyframes cfg-pop-in { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .cfg-pop { animation: none; } }
+
+// lokality
+.city-chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: .8rem 0 0;
+  a { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .9rem; border-radius: 99px; border: 1.5px solid #d3dad6; background: #fff; font-size: .88rem; font-weight: 500; color: $ink; transition: border-color .15s, background .15s;
+    .i { width: 1em; height: 1em; color: $green; } &:hover { border-color: $green; background: $green-soft; } } }
+.area-cities { margin-top: 1.4rem; .h4 { font-size: 1rem; } }
+.city-grid { display: grid; gap: .8rem; list-style: none; padding: 0; grid-template-columns: minmax(0, 1fr); @include up($bp-sm) { grid-template-columns: repeat(2, minmax(0, 1fr)); } @include up($bp-md) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.city-card { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem; border-radius: $r-md; background: #fff; border: 1px solid $line; transition: border-color .2s, transform .2s;
+  > .i:first-child { width: 42px; height: 42px; padding: 10px; border-radius: 10px; background: $green-soft; color: $green-dark; box-sizing: border-box; }
+  span { display: grid; flex: 1; min-width: 0; } strong { font-weight: 600; } small { color: $muted; font-size: .8rem; }
+  > .i:last-child { color: $green; }
+  &:hover { border-color: $green; transform: translateY(-2px); } }
+
+
+// referencie
+.reviews { display: grid; gap: 1.1rem; @include up($bp-md) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.review { margin: 0; padding: 1.5rem; border-radius: $r-md; background: #fff; border: 1px solid $line; display: grid; gap: .8rem; align-content: start;
+  .stars { display: flex; gap: .15rem; color: #f2b01e; .i { width: 1.1rem; height: 1.1rem; } }
+  blockquote { margin: 0; p { font-size: .98rem; line-height: 1.6; } }
+  figcaption { display: grid; strong { font-weight: 600; } span { color: $muted; font-size: .84rem; } } }
+
+// pred a po
+.ba-grid { display: grid; gap: 1.4rem; @include up($bp-md) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ba { margin: 0; figcaption { margin-top: .6rem; font-size: .9rem; color: $muted; text-align: center; } }
+.ba-stage { --ba: 50%; position: relative; width: 100%; overflow: hidden; border-radius: $r-md; background: $soft; touch-action: pan-y; user-select: none;
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ba-before { clip-path: inset(0 calc(100% - var(--ba)) 0 0); }
+  .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--ba); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 8px rgba(0, 0, 0, .4); pointer-events: none;
+    &::after { content: '‹ ›'; position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: $forest; display: grid; place-items: center; font-weight: 700; letter-spacing: .1em; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); } }
+  .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  &:focus-within .ba-handle::after { outline: 3px solid $green; outline-offset: 2px; } }
+.ba-tag { position: absolute; top: 12px; padding: .25rem .7rem; border-radius: 4px; background: rgba(0, 0, 0, .6); color: #fff; font-size: .75rem; font-weight: 600; pointer-events: none;
+  &--b { left: 12px; } &--a { right: 12px; } }
+
+// ---- prístupnosť: kontrast bieleho textu na zelenej ----
+.cfg-teaser { background: $green-btn; .cfg-teaser-copy .lead { color: #fff; } }
+.badge--hot { background: $green-btn; }
+.site-footer .btn--primary { color: #fff; }
+.callback a, .check--small a { color: $forest; text-decoration: underline; }
+.filter.is-active { background: $green-btn; border-color: $green-btn; span { background: rgba(255, 255, 255, .22); } }
+.tool.is-on { background: $green-btn; border-color: $green-btn; }
+
+// ---- Vizuálne vyladenie ----
+.hero { background: #fff; }
+.hero-visual { position: relative; }
+.hero-visual .hero-photo { box-shadow: 0 30px 60px -28px rgba(15, 50, 35, .45); }
+.hero-badge { position: absolute; left: -1.2rem; bottom: 2rem; display: flex; align-items: center; gap: .8rem; padding: .8rem 1.1rem; border-radius: $r-md; background: #fff; box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .28); font-size: .8rem; color: $muted; line-height: 1.3;
+  .i { flex: none; width: 2.3rem; height: 2.3rem; padding: .55rem; box-sizing: border-box; border-radius: 50%; background: $green-soft; color: $green-dark; }
+  span { display: grid; } strong { color: $ink; font-size: .9rem; font-weight: 600; }
+  &--b { left: auto; right: 1.2rem; top: 1.2rem; bottom: auto; }
+  @include down($bp-md) { left: .8rem; bottom: .8rem; padding: .6rem .8rem; &--b { display: none; } } }
+.trust li { padding: .9rem 1rem; border-radius: $r-md; transition: background .2s; &:hover { background: $green-soft; } }
+.steps li { position: relative; border-top: 0 !important; padding: 1.4rem 1.4rem 1.5rem; border-radius: $r-md; background: #fff; border: 1px solid $line; transition: transform .25s, box-shadow .25s, border-color .25s;
+  &:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -20px rgba(15, 50, 35, .35); border-color: rgba($green, .5); } }
+.step-n { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-bottom: .9rem; border-radius: 50%; background: $green-btn; color: #fff !important; font-size: 1.15rem !important; }
+.card, .product-card, .city-card, .review { transition: transform .25s, box-shadow .25s, border-color .25s; }
+.card:hover, .product-card:hover, .review:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -24px rgba(15, 50, 35, .4); }
+.bento-item, .masonry-item, .gallery-item { box-shadow: 0 1px 2px rgba(0, 0, 0, .06); transition: box-shadow .25s; &:hover { box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .4); } }
+:focus-visible { outline: 3px solid rgba($green, .65); outline-offset: 3px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .steps li, .card, .product-card, .city-card, .review { transition: none; } }

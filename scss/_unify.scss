@@ -1,0 +1,52 @@
+@use 'variables' as *;
+
+// ---- Jednotný rytmus sekcií ----
+// Pravidlo: každá sekcia je pás na celú šírku. Pozadia sa striedajú:
+//   biela → svetlošedá → biela …, tmavý pás (forest) len ako akcent, svetlomätový pás pre výzvu k akcii.
+// Zaoblené karty sa používajú len pre jednotlivé prvky (karty, formulár, kalkulačka), nie na obalenie celej sekcie.
+
+.section:has(> .container > .cfg-teaser),
+.section:has(> .container > .cfg-promo),
+.section:has(> .container > .cta-band),
+.section:has(> .container > .pe),
+.section:has(> .container > .area) { padding-block: clamp(3rem, 6vw, 5rem); }
+
+// tmavé akcentové pásy
+.section:has(> .container > .cfg-teaser),
+.section:has(> .container > .cfg-promo) { background: $forest;  }
+.cfg-teaser, .cfg-promo { background: transparent; border-radius: 0; overflow: visible; gap: clamp(1.6rem, 4vw, 3.5rem); align-items: center; }
+.cfg-teaser-copy, .cfg-promo-copy { padding: 0; }
+.cfg-teaser-visual, .cfg-promo-media { border-radius: $r-lg; overflow: hidden; min-height: 300px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); }
+.cfg-teaser .ticks .i, .cfg-promo .ticks .i { color: #fff; background: rgba(255, 255, 255, .18); }
+.cfg-promo-media::after { display: none; }
+.btn--white { background: #fff; color: $forest; &:hover { background: $green-soft; } }
+
+// kalkulačka: bez mätového boxu, biely pás s bielou kartou
+.pe { background: transparent; border: 0; padding: 0; border-radius: 0; }
+.pe-box { border: 1px solid $line; box-shadow: 0 18px 40px -28px rgba(15, 50, 35, .35); }
+
+// oblasť pôsobenia: bez šedého boxu
+.area { background: transparent; padding: 0; border-radius: 0; }
+.area-card { box-shadow: 0 18px 40px -28px rgba(15, 50, 35, .35); }
+
+// výzva k akcii: svetlomätový pás
+.section:has(> .container > .cta-band) { background: #fff; }
+.cta-band { background: transparent; border-radius: 0; padding: 0; color: $ink;
+  .h2 { color: $ink; } .lead { color: $muted; }
+  .btn--ghost { background: #fff; color: $forest; border-color: #cfd8d3; &:hover { background: #fff; border-color: $green; } } }
+
+// recenzie a ďalšie sekcie so svetlým pozadím držia rovnaké okraje
+.section--light + .section--light { border-top: 1px solid $line; }
+.site-footer { padding-top: clamp(2.6rem, 5vw, 4rem); }
+
+// kroky „Ako to prebieha“: výrazné karty, bez čiary cez medzery
+.steps { align-items: stretch; li { background: $soft; border: 1px solid #dbe3de; box-shadow: 0 14px 30px -22px rgba(15, 50, 35, .45); padding: 1.6rem 1.5rem 1.7rem;
+  &::after { display: none !important; }
+  &::before { content: ''; position: absolute; left: 1.5rem; right: 1.5rem; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: $green-btn; }
+  &:hover { background: #fff; } } }
+.steps li::before { display: none; }
+
+// kroky a pás výhod: bez hover efektov, plný obrys
+.steps li { border: 1px solid #dbe3de !important; transition: none; transform: none;
+  &:hover { transform: none; background: $soft; border-color: #dbe3de !important; box-shadow: 0 14px 30px -22px rgba(15, 50, 35, .45); } }
+.trust li { transition: none; &:hover { background: transparent; } }

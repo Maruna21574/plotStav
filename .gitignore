@@ -1,0 +1,6 @@
+# tajný kľúč formulárov
+inc/secret.php
+
+# dopyty zákazníkov, nahraté fotky a počítadlá
+data/*
+!data/.htaccess

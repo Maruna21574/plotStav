@@ -1,0 +1,44 @@
+@use 'variables' as *;
+// ---- 2D editor trasy (vlastný tvar) ----
+.pe { display: grid; gap: .6rem; }
+.pe-presets { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; font-size: .8rem; color: $muted;
+  .chip { padding: .3rem .7rem; border-radius: 99px; border: 1.5px solid #d3dad6; background: #fff; font: inherit; font-size: .78rem; font-weight: 500; color: $ink; cursor: pointer; transition: border-color .15s, background .15s;
+    &:hover { border-color: $green; background: $green-soft; } } }
+.pe-svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: $r-sm; border: 1.5px solid #d3dad6; background: #fbfcfb; touch-action: none; cursor: crosshair; user-select: none;
+  &:focus-visible { outline: 2px solid $green; outline-offset: 2px; }
+  .pe-fill { fill: rgba($green, .14); stroke: none; pointer-events: none; }
+  .pe-line { stroke: $forest; stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+  .pe-front { stroke: $green; stroke-width: 2.5; stroke-linecap: round; pointer-events: none; }
+  .pe-hit { stroke: transparent; stroke-width: 16; cursor: copy; }
+  .pe-ghost { stroke: $green; stroke-width: 2; stroke-dasharray: 5 5; pointer-events: none; opacity: .75; }
+  .pe-ghost-pt { fill: $green; pointer-events: none; opacity: .75; }
+  .pe-len { font: 600 11px $font; fill: $forest; paint-order: stroke; stroke: #fff; stroke-width: 3.5px; pointer-events: none; }
+  .pe-scale { font: 500 10px $font; fill: $muted; pointer-events: none; }
+  .pe-empty { font: 500 13px $font; fill: $muted; pointer-events: none; }
+  .pe-pt { fill: #fff; stroke: $forest; stroke-width: 2.5; cursor: grab; &.is-start { fill: $forest; } &.is-sel { fill: $green; stroke: $forest; } &:active { cursor: grabbing; } } }
+.pe-tools { display: flex; flex-wrap: wrap; gap: .35rem;
+  .tool-btn { padding: .4rem .75rem; border-radius: $r-sm; border: 1.5px solid #d3dad6; background: #fff; font: inherit; font-size: .8rem; font-weight: 500; color: $ink; cursor: pointer; transition: border-color .15s, background .15s;
+    &:hover { border-color: $green; background: $green-soft; } } }
+.pe-opts { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.pe-chk { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; cursor: pointer; input { accent-color: $green; width: 16px; height: 16px; } }
+.pe-hint { font-size: .76rem; color: $muted; line-height: 1.5; margin: 0; }
+.pe-warn { font-size: .8rem; font-weight: 500; color: $danger; margin: 0; }
+.pe-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .35rem .8rem; list-style: none; padding: 0; margin: 0;
+  li { display: flex; align-items: center; gap: .4rem; font-size: .8rem; label { flex: 1; color: $muted; }
+    input { width: 4.6rem; padding: .3rem .45rem; border: 1.5px solid #d3dad6; border-radius: 6px; font: inherit; font-size: .82rem; text-align: right; &:focus { outline: 2px solid $green; outline-offset: 1px; border-color: $green; } }
+    .pe-ro { font-weight: 500; } } }
+.pe-total { font-size: .88rem; margin: 0; strong { color: $forest; } }
+.pe-svg .pe-env { font: 600 9px $font; letter-spacing: .08em; pointer-events: none; }
+.pe-svg.is-pan { cursor: grabbing; }
+.cfg-env { display: grid; gap: .6rem; padding-top: .4rem; border-top: 1px solid $line; }
+// ---- opravy pre úzke telefóny (320 px) ----
+.trust { grid-template-columns: repeat(2, minmax(0, 1fr)); li { min-width: 0; } .i { flex: none; } strong, span { overflow-wrap: anywhere; } @include up($bp-md) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.contact-cards { grid-template-columns: minmax(0, 1fr); }
+.contact-card { min-width: 0; > .i { flex: none; } > span { min-width: 0; } strong { overflow-wrap: anywhere; } }
+// ---- konfigurátor: záložky na telefóne vedľa seba ----
+@media (max-width: 639px) {
+  .cfg-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .2rem; overflow: visible; }
+  .cfg-tab { flex-direction: column; justify-content: flex-start; gap: .3rem; padding: .65rem .2rem; font-size: .78rem; line-height: 1.2; white-space: normal; text-align: center; }
+}
+.social--lg { flex-wrap: wrap; li { min-width: 0; } }
+@media (max-width: 359px) { .social--lg a { padding: .6rem .85rem; } .mobile-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
